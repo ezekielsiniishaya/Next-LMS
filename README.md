@@ -1,40 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Next LMS
 
-## Getting Started
+A learning management system (LMS) for universities, built with **Next.js**, **Prisma**, and **PostgreSQL**. Students, lecturers, and admins get role-based dashboards for courses, assignments, grades, and communication.
 
-First, run the development server:
+## Stack
+
+- **Next.js 15** (pages router) + **React 19**
+- **TypeScript**
+- **Prisma 6** + **PostgreSQL**
+- **Tailwind CSS** + shadcn/ui components
+- **JWT authentication** with hashed passwords
+
+## Features
+
+- **Auth:** register, login, forgot password, protected routes
+- **Roles:** student, lecturer, admin
+- **Dashboards:** analytics, courses, assignments, grades and result approval, calendar, chatrooms, meetings, messages, notifications, profile and settings, user management, support
+- **Data model:** users with student/lecturer profiles, departments, courses, enrollments
+
+## Getting started
+
+Requirements: Node 20+, pnpm, and a PostgreSQL database.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a `.env` file in the project root:
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+```bash
+DATABASE_URL="postgresql://user:password@localhost:5432/next_lms"
+JWT_SECRET="replace-with-a-long-random-string"
+```
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+Set up the database and start the dev server:
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+```bash
+npx prisma generate
+npx prisma db push
+pnpm dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open http://localhost:3000.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Development server |
+| `pnpm build` | Production build |
+| `pnpm start` | Run the production build |
+| `pnpm lint` | Lint |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+```
+pages/          routes: auth pages, dashboard, API (auth, hello)
+  api/auth/     login and register endpoints
+components/     UI components (shadcn/ui)
+contexts/       AuthContext
+hooks/          reusable hooks
+lib/            helpers, auth service, prisma client
+prisma/         schema.prisma
+styles/         global styles
+```
